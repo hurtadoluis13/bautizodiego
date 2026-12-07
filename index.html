@@ -193,10 +193,6 @@
                 <div class="text-4xl">🩵✨</div>
                 <h3 class="font-serif-title text-2xl font-bold text-[#1E324B]">¡Gracias por confirmar!</h3>
                 <p id="success-text" class="text-sm text-slate-600"></p>
-                <a id="wa-veronica-btn" href="#" target="_blank" rel="noopener"
-                   class="inline-block bg-[#25D366] text-white text-xs font-semibold px-4 py-2.5 rounded-xl shadow-sm">
-                    💬 Enviar copia a Verónica por WhatsApp
-                </a>
                 <div>
                     <button onclick="resetForm()" class="text-xs text-[#B3873E] underline pt-2">Registrar otra persona</button>
                 </div>
@@ -338,25 +334,11 @@
                 });
                 const data = await res.json();
                 if (data.ok) {
-                    const detalleWa = [
-                        ...menuAdultos.map((m, idx) => `Ad${idx + 1}: ${m.segundo} + ${m.postre}`),
-                        ...menuNinos.map((m, idx) => `Niño${idx + 1}: ${m.plato}`)
-                    ].join(" | ");
-
-                    const resumenWa = asiste === "Sí"
-                        ? `Hola Vero! Confirmación bautizo Diego: ${nombre} (${adultos} ad, ${ninos} niños, ${bebes} bebés). Tel: ${telefono}. Menú: ${detalleWa || "-"}. Notas: ${notas || "-"}`
-                        : `Hola Vero! No podrá venir al bautizo: ${nombre}. Tel: ${telefono}. Notas: ${notas || "-"}`;
-
-                    const waUrl = `https://wa.me/${VERONICA_WA}?text=${encodeURIComponent(resumenWa)}`;
-                    document.getElementById("wa-veronica-btn").href = waUrl;
-
                     document.getElementById("rsvp-form").classList.add("hidden");
                     document.getElementById("success-msg").classList.remove("hidden");
                     document.getElementById("success-text").innerText = asiste === "Sí"
                         ? "Hemos anotado vuestra asistencia y elección de platos. ¡Nos hará muy felices verlos!"
                         : "Sentimos mucho que no podáis venir, ¡nos vemos pronto!";
-
-                    window.open(waUrl, "_blank", "noopener");
                 } else {
                     alert(data.error || "Ocurrió un error.");
                 }
