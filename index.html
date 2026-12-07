@@ -98,28 +98,43 @@
                     </div>
                 </div>
 
-                <div id="cantidad-box" class="grid grid-cols-2 gap-3 pt-1">
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-600 mb-1">Adultos</label>
-                        <select id="adultos" class="w-full rounded-xl border border-slate-200 px-3 py-2.5 text-sm bg-white focus:outline-none focus:border-[#C69C53]">
-                            <option value="1">1 adulto</option>
-                            <option value="2" selected>2 adultos</option>
-                            <option value="3">3 adultos</option>
-                            <option value="4">4 adultos</option>
-                            <option value="5">5 adultos</option>
-                            <option value="6">6 adultos</option>
-                        </select>
+                <div id="cantidad-box" class="space-y-2.5 pt-1">
+                    <div class="grid grid-cols-3 gap-2">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">Adultos</label>
+                            <select id="adultos" onchange="actualizarTotal()" class="w-full rounded-xl border border-slate-200 px-2.5 py-2.5 text-sm bg-white focus:outline-none focus:border-[#C69C53]">
+                                <option value="0">0</option>
+                                <option value="1">1</option>
+                                <option value="2" selected>2</option>
+                                <option value="3">3</option>
+                                <option value="4">4</option>
+                                <option value="5">5</option>
+                                <option value="6">6</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">Niños</label>
+                            <select id="ninos" onchange="actualizarTotal()" class="w-full rounded-xl border border-slate-200 px-2.5 py-2.5 text-sm bg-white focus:outline-none focus:border-[#C69C53]">
+                                <option value="0" selected>0</option>
+                                <option value="1">1</option>
+                                <option value="2">2</option>
+                                <option value="3">3</option>
+                                <option value="4">4</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">Bebés</label>
+                            <select id="bebes" onchange="actualizarTotal()" class="w-full rounded-xl border border-slate-200 px-2.5 py-2.5 text-sm bg-white focus:outline-none focus:border-[#C69C53]">
+                                <option value="0" selected>0</option>
+                                <option value="1">1</option>
+                                <option value="2">2</option>
+                                <option value="3">3</option>
+                            </select>
+                        </div>
                     </div>
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-600 mb-1">Niños</label>
-                        <select id="ninos" class="w-full rounded-xl border border-slate-200 px-3 py-2.5 text-sm bg-white focus:outline-none focus:border-[#C69C53]">
-                            <option value="0" selected>0 niños</option>
-                            <option value="1">1 niño/a</option>
-                            <option value="2">2 niños</option>
-                            <option value="3">3 niños</option>
-                            <option value="4">4 niños</option>
-                        </select>
-                    </div>
+                    <p class="text-xs text-right text-slate-500">
+                        Total en este grupo: <strong id="total-grupo" class="text-[#1E324B]">2 personas</strong>
+                    </p>
                 </div>
 
                 <div>
@@ -148,11 +163,19 @@
     </main>
 
     <script>
-        // Sustituye la URL base por tu endpoint HTTPS de la Raspberry Pi
+        // Comprueba que esta URL coincide con tu túnel activo en la Raspberry Pi
         const API_URL = "https://loading-strength-delayed-intended.trycloudflare.com/api/confirmar";
 
+        function actualizarTotal() {
+            const a = parseInt(document.getElementById('adultos').value) || 0;
+            const n = parseInt(document.getElementById('ninos').value) || 0;
+            const b = parseInt(document.getElementById('bebes').value) || 0;
+            const total = a + n + b;
+            document.getElementById('total-grupo').innerText = total === 1 ? '1 persona' : `${total} personas`;
+        }
+
         function toggleCantidad(show) {
-            document.getElementById('cantidad-box').style.display = show ? 'grid' : 'none';
+            document.getElementById('cantidad-box').style.display = show ? 'block' : 'none';
         }
 
         document.getElementById('rsvp-form').addEventListener('submit', async (e) => {
@@ -167,6 +190,7 @@
                 asiste: asiste,
                 adultos: document.getElementById('adultos').value,
                 ninos: document.getElementById('ninos').value,
+                bebes: document.getElementById('bebes').value,
                 notas: document.getElementById('notas').value
             };
 
@@ -197,6 +221,7 @@
         function resetForm() {
             document.getElementById('rsvp-form').reset();
             toggleCantidad(true);
+            actualizarTotal();
             document.getElementById('success-msg').classList.add('hidden');
             document.getElementById('rsvp-form').classList.remove('hidden');
         }
